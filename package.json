@@ -1,0 +1,31 @@
+{
+  "name": "gfa-elk-svg-studio",
+  "version": "0.1.0",
+  "description": "GFA1 bidirected assembly graph layout and self-contained SVG renderer",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "dev": "node --watch src/server/server.js",
+    "test": "node --test",
+    "test:visual": "node src/server/server.js",
+    "snapshot:svg": "node scripts/generate-geometry-snapshots.js",
+    "debug:geometry": "node scripts/debug-geometry.js"
+  },
+  "keywords": [
+    "gfa",
+    "assembly-graph",
+    "elkjs",
+    "svg"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "elkjs": "^0.10.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

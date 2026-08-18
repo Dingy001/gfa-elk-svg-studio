@@ -1,0 +1,7 @@
+H	VN:Z:1.0
+S	A	AAAA
+S	B	CCCC
+L	A	+	B	+	2M
+L	A	+	B	-	2M
+L	A	-	B	+	2M
+L	A	-	B	-	2M

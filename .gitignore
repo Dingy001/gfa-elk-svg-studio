@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# test / coverage
+coverage/
+
+# generated artifacts
+test/output/
+debug/
+
+# local development notes (not part of the project source)
+lable.txt
+复现*.md
+
+# logs / OS
+*.log
+.DS_Store

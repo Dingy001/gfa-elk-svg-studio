@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GFA ELK SVG Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="app-header">
+      <div>
+        <span class="eyebrow">ASSEMBLY GRAPH WORKBENCH</span>
+        <h1>GFA ELK SVG Studio</h1>
+      </div>
+      <span id="status" class="status" aria-live="polite">Ready</span>
+    </header>
+
+    <section class="toolbar" aria-label="Graph controls">
+      <label class="button primary" for="file-input">Upload GFA</label>
+      <input id="file-input" type="file" accept=".gfa,.gfa1,.txt,text/plain">
+      <select id="display-mode" title="Drawing mode">
+        <option value="single" selected>Single strand</option>
+        <option value="double">Double strand</option>
+      </select>
+      <select id="layout-preset" title="Layout preset">
+        <option value="bandage">Bandage-like</option>
+        <option value="compact">Compact</option>
+        <option value="cycle">Cycle</option>
+        <option value="linear">Linear</option>
+      </select>
+      <details id="label-menu" class="label-menu">
+        <summary id="label-summary">No labels</summary>
+        <div class="label-options" role="group" aria-label="Label fields">
+          <label><input type="checkbox" name="label-field" value="id"> <span>ID</span></label>
+          <label><input type="checkbox" name="label-field" value="length"> <span>Length</span></label>
+          <label><input type="checkbox" name="label-field" value="depth"> <span>Depth</span></label>
+          <label><input type="checkbox" name="label-field" value="custom"> <span>Custom label</span></label>
+        </div>
+      </details>
+      <select id="render-path-mode" title="Segment path rendering">
+        <option value="polyline" selected>Polyline</option>
+        <option value="smooth">Smooth</option>
+      </select>
+      <button id="draw-button" type="button" disabled>Draw graph</button>
+      <label class="seed-field" title="Layout seed"><span>Seed</span><input id="layout-seed" type="number" inputmode="numeric" placeholder="42"></label>
+      <button id="reuse-seed-button" type="button" disabled>Reuse seed</button>
+      <button id="fit-button" type="button">Fit</button>
+      <button id="reset-button" type="button">Reset zoom</button>
+      <button id="reset-edits-button" type="button" disabled>Reset edits</button>
+      <details class="style-popover">
+        <summary>Style</summary>
+        <div class="style-panel" aria-label="Segment appearance">
+          <div class="style-heading"><strong>Segment appearance</strong><span>Applied instantly</span></div>
+          <label class="style-field">
+            <span>Colored width</span>
+            <span class="width-control">
+              <button id="width-minus" class="step-button" type="button" aria-label="Decrease segment width">−</button>
+              <input id="segment-width" type="range" min="8" max="40" step="1" value="20">
+              <button id="width-plus" class="step-button" type="button" aria-label="Increase segment width">+</button>
+              <output id="segment-width-value" for="segment-width">20 px</output>
+            </span>
+          </label>
+          <label class="style-field"><span>Color mode</span><select id="color-mode">
+            <option value="categorical">Categorical</option>
+            <option value="depth">Depth gradient</option>
+            <option value="uniform">Single color</option>
+          </select></label>
+          <label class="style-field" data-color-controls="categorical"><span>Palette</span><select id="palette-preset">
+            <option value="bandage">Bandage</option><option value="vivid">Vivid</option>
+            <option value="pastel">Pastel</option><option value="cool">Cool</option>
+            <option value="custom">Custom</option>
+          </select></label>
+          <div class="style-field palette-field" data-color-controls="categorical">
+            <span>Colors</span><div id="palette-editor" class="color-swatches">
+              <input type="color" data-palette-index="0" value="#5cc8a1" aria-label="Palette color 1">
+              <input type="color" data-palette-index="1" value="#8f5bd3" aria-label="Palette color 2">
+              <input type="color" data-palette-index="2" value="#d2675e" aria-label="Palette color 3">
+              <input type="color" data-palette-index="3" value="#d8c953" aria-label="Palette color 4">
+              <input type="color" data-palette-index="4" value="#5aa6ce" aria-label="Palette color 5">
+              <input type="color" data-palette-index="5" value="#ca5aa0" aria-label="Palette color 6">
+              <input type="color" data-palette-index="6" value="#6e8f2a" aria-label="Palette color 7">
+              <input type="color" data-palette-index="7" value="#cf835e" aria-label="Palette color 8">
+              <input type="color" data-palette-index="8" value="#5c6fd0" aria-label="Palette color 9">
+            </div>
+          </div>
+          <label class="style-field" data-color-controls="uniform" hidden><span>Segment color</span><input id="uniform-color" type="color" value="#5c6fd0"></label>
+          <div class="style-field" data-color-controls="depth" hidden><span>Depth colors</span><span class="depth-colors">
+            <label>Low <input id="depth-low-color" type="color" value="#38bdf8"></label>
+            <label>High <input id="depth-high-color" type="color" value="#f97316"></label>
+          </span></div>
+        </div>
+      </details>
+
+      <span class="toolbar-spacer"></span>
+      <button id="svg-button" type="button" disabled>SVG</button>
+      <select id="png-scale" title="PNG scale"><option value="1">PNG 1×</option><option value="2" selected>PNG 2×</option><option value="4">PNG 4×</option></select>
+      <button id="png-button" type="button" disabled>PNG</button>
+      <button id="json-button" type="button" disabled>JSON</button>
+    </section>
+
+    <section class="workspace">
+      <div id="graph-viewport" class="graph-viewport" aria-label="Interactive assembly graph">
+        <div class="empty-state">
+          <div class="empty-mark">GFA</div>
+          <h2>Drop a graph here</h2>
+          <p>Upload a GFA1 file, or explore the bundled linear fixture loaded automatically.</p>
+        </div>
+      </div>
+      <aside id="details" class="details-panel">
+        <div class="details-heading">
+          <span class="eyebrow">SELECTION</span>
+          <h2>Selection details</h2>
+        </div>
+        <div id="details-content" class="details-content muted">Click a node or edge to inspect it. Drag a node to move it; drag an edge to reshape its Bézier curve.</div>
+      </aside>
+    </section>
+
+    <footer id="statistics" class="statistics">No graph loaded</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

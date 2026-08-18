@@ -1,0 +1,6 @@
+H	VN:Z:1.0
+S	A	ACGTACGT	DP:f:10
+S	B	ACGT	LN:i:4	KC:i:40
+S	C	*	LN:i:120	RC:i:240
+L	A	+	B	+	2M
+L	B	+	C	+	4M

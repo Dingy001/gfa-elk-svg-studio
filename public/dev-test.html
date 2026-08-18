@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GFA visual fixtures</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="studio-shell dev-shell">
+    <header class="app-header">
+      <div><span class="eyebrow">VISUAL QA</span><h1>Fixture gallery</h1></div>
+      <span id="status" class="status">Ready</span>
+    </header>
+    <nav class="toolbar fixture-switcher" aria-label="Fixtures">
+      <button data-fixture="linear.gfa">Linear</button>
+      <button data-fixture="bubble.gfa">Bubble</button>
+      <button data-fixture="cycle.gfa">Cycle</button>
+      <button data-fixture="orientation.gfa">Orientation</button>
+      <button data-fixture="self-loop.gfa">Self loop</button>
+      <button data-fixture="depth.gfa">Depth</button>
+      <select id="display-mode"><option value="single">Single strand</option><option value="double">Double strand</option></select>
+      <select id="layout-preset"><option value="bandage">Bandage-like</option><option value="compact">Compact</option><option value="cycle">Cycle</option><option value="linear">Linear</option></select>
+      <select id="render-path-mode"><option value="polyline" selected>Polyline</option><option value="smooth">Smooth</option></select>
+      <details id="label-menu" class="label-menu"><summary id="label-summary">No labels</summary><div class="label-options"><label><input type="checkbox" name="label-field" value="id"> ID</label><label><input type="checkbox" name="label-field" value="length"> Length</label><label><input type="checkbox" name="label-field" value="depth"> Depth</label><label><input type="checkbox" name="label-field" value="custom"> Custom label</label></div></details>
+      <button id="fit-button">Fit</button><button id="reset-button">Reset</button><button id="reset-edits-button" disabled>Reset edits</button>
+      <details class="style-popover">
+        <summary>Style</summary>
+        <div class="style-panel" aria-label="Segment appearance">
+          <div class="style-heading"><strong>Segment appearance</strong><span>Applied instantly</span></div>
+          <label class="style-field">
+            <span>Colored width</span>
+            <span class="width-control">
+              <button id="width-minus" class="step-button" type="button" aria-label="Decrease segment width">−</button>
+              <input id="segment-width" type="range" min="8" max="40" step="1" value="20">
+              <button id="width-plus" class="step-button" type="button" aria-label="Increase segment width">+</button>
+              <output id="segment-width-value" for="segment-width">20 px</output>
+            </span>
+          </label>
+          <label class="style-field"><span>Color mode</span><select id="color-mode">
+            <option value="categorical">Categorical</option>
+            <option value="depth">Depth gradient</option>
+            <option value="uniform">Single color</option>
+          </select></label>
+          <label class="style-field" data-color-controls="categorical"><span>Palette</span><select id="palette-preset">
+            <option value="bandage">Bandage</option><option value="vivid">Vivid</option>
+            <option value="pastel">Pastel</option><option value="cool">Cool</option>
+            <option value="custom">Custom</option>
+          </select></label>
+          <div class="style-field palette-field" data-color-controls="categorical">
+            <span>Colors</span><div id="palette-editor" class="color-swatches">
+              <input type="color" data-palette-index="0" value="#5cc8a1" aria-label="Palette color 1">
+              <input type="color" data-palette-index="1" value="#8f5bd3" aria-label="Palette color 2">
+              <input type="color" data-palette-index="2" value="#d2675e" aria-label="Palette color 3">
+              <input type="color" data-palette-index="3" value="#d8c953" aria-label="Palette color 4">
+              <input type="color" data-palette-index="4" value="#5aa6ce" aria-label="Palette color 5">
+              <input type="color" data-palette-index="5" value="#ca5aa0" aria-label="Palette color 6">
+              <input type="color" data-palette-index="6" value="#6e8f2a" aria-label="Palette color 7">
+              <input type="color" data-palette-index="7" value="#cf835e" aria-label="Palette color 8">
+              <input type="color" data-palette-index="8" value="#5c6fd0" aria-label="Palette color 9">
+            </div>
+          </div>
+          <label class="style-field" data-color-controls="uniform" hidden><span>Segment color</span><input id="uniform-color" type="color" value="#5c6fd0"></label>
+          <div class="style-field" data-color-controls="depth" hidden><span>Depth colors</span><span class="depth-colors">
+            <label>Low <input id="depth-low-color" type="color" value="#38bdf8"></label>
+            <label>High <input id="depth-high-color" type="color" value="#f97316"></label>
+          </span></div>
+        </div>
+      </details>
+
+      <button id="svg-button" disabled>SVG</button><select id="png-scale"><option value="2">PNG 2×</option></select><button id="png-button" disabled>PNG</button><button id="json-button" disabled>JSON</button>
+      <input id="file-input" type="file" hidden>
+    </nav>
+    <section class="workspace">
+      <div id="graph-viewport" class="graph-viewport"><div class="empty-state">Choose a fixture</div></div>
+      <aside id="details" class="details-panel"><div class="details-heading"><span class="eyebrow">SELECTION</span><h2>Selection details</h2></div><div id="details-content" class="details-content muted">Click or drag a node or edge.</div></aside>
+    </section>
+    <footer id="statistics" class="statistics">No graph loaded</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
